@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <!-- 網頁字元編碼設定為 UTF-8，確保繁體中文正常顯示不亂碼 -->
+    <meta charset="UTF-8">
+    <!-- 視埠設定，讓行動裝置與桌面瀏覽器正確判讀頁面寬度 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- 網頁標題：清楚呈現報導主題與景點名稱 -->
+    <title>臺中景點報導｜臺中國家歌劇院建築與空間走讀 - 李陳昱儫</title>
+    <!-- 搜尋引擎摘要描述：概述報導內容與特色 -->
+    <meta name="description" content="延續 HW05 語意結構並加入 CSS 美化，介紹臺中國家歌劇院的建築歷史、曲牆特色、空間比較、實景照片、影音導覽、交通地圖與走讀提醒。">
+    <!-- 作者資訊 -->
+    <meta name="author" content="李陳昱儫">
+    <!-- 搜尋引擎索引與連結追蹤指示 -->
+    <meta name="robots" content="index, follow">
+    <!-- Open Graph 社群分享類型 -->
+    <meta property="og:type" content="article">
+    <!-- Open Graph 語系設定 -->
+    <meta property="og:locale" content="zh_TW">
+    <!-- Open Graph 分享標題 -->
+    <meta property="og:title" content="臺中景點報導｜臺中國家歌劇院">
+    <!-- Open Graph 分享描述 -->
+    <meta property="og:description" content="走訪臺中七期臺中國家歌劇院，認識曲牆工法、三大劇院空間與參觀資訊。">
+    <!-- Open Graph 分享縮圖網址 -->
+    <meta property="og:image" content="https://upload.wikimedia.org/wikipedia/commons/e/e8/National_Taichung_Theater_2019.jpg">
+    <!-- Open Graph 分享圖片替代說明 -->
+    <meta property="og:image:alt" content="臺中國家歌劇院曲牆外觀與廣場">
+
+    <!-- 方法二：使用 head 內的 style 元素集中設定整頁共用樣式 -->
+    <style>
+        /* 元素選擇器：設定全頁底色、字型、行高與基本文字色 */
+        body {
+            background-color: #f6f4f0;
+            color: #262626;
+            font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+            line-height: 1.75;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* 元素選擇器：設定頁首與頁尾的內距、背景與分隔線 */
+        header,
+        footer {
+            background-color: #ffffff;
+            border-top: 4px solid #7a1c3b;
+            border-bottom: 1px solid #d8d2c7;
+            padding: 24px 20px;
+            text-align: center;
+        }
+
+        /* 元素選擇器：設定主標題字級與顏色層次 */
+        h1 {
+            color: #7a1c3b;
+            font-size: 2rem;
+            margin: 0 0 8px 0;
+        }
+
+        /* 元素選擇器：設定章節標題外觀與下方邊框 */
+        h2 {
+            color: #1f364d;
+            font-size: 1.4rem;
+            border-left: 4px solid #7a1c3b;
+            padding-left: 10px;
+            margin: 0 0 14px 0;
+        }
+
+        /* 元素選擇器：設定小標題與段落的間距 */
+        h3 {
+            color: #33485c;
+            font-size: 1.1rem;
+            margin: 18px 0 8px 0;
+        }
+
+        p {
+            margin: 0 0 12px 0;
+        }
+
+        /* 元素選擇器：設定清單縮排與項目間距 */
+        ul,
+        ol {
+            margin: 0 0 14px 0;
+            padding-left: 24px;
+        }
+
+        li {
+            margin-bottom: 6px;
+        }
+
+        /* 元素選擇器：設定連結顏色、滑鼠移入與鍵盤焦點提示 */
+        a {
+            color: #7a1c3b;
+            text-decoration: underline;
+        }
+
+        a:hover {
+            color: #4d0f24;
+            background-color: #f9e8ee;
+        }
+
+        a:focus-visible {
+            outline: 3px solid #1f364d;
+            outline-offset: 2px;
+        }
+
+        /* 元素選擇器：設定分隔線外觀 */
+        hr {
+            border: 0;
+            border-top: 1px solid #ded8cd;
+            margin: 24px 0;
+        }
+
+        /* 類別選擇器：控制主內容區寬度與左右留白 */
+        .page-container {
+            max-width: 900px;
+            margin: 24px auto;
+            padding: 0 16px;
+        }
+
+        /* 類別選擇器：設定導覽區塊與各章節卡片外觀 */
+        .nav-box,
+        .content-section {
+            background-color: #ffffff;
+            border: 1px solid #e2ddd3;
+            border-radius: 6px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        /* 類別選擇器：讓目錄項目橫向排列並自動換行 */
+        .toc-list {
+            list-style: none;
+            padding-left: 0;
+            margin: 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .toc-list a {
+            display: inline-block;
+            padding: 6px 12px;
+            background-color: #f6f4f0;
+            border: 1px solid #cfc8bc;
+            border-radius: 4px;
+            text-decoration: none;
+        }
+
+        /* 類別選擇器：設定表格合併框線、寬度與儲存格內距 */
+        .info-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            background-color: #ffffff;
+        }
+
+        .info-table caption {
+            font-weight: bold;
+            text-align: left;
+            margin-bottom: 8px;
+            color: #1f364d;
+        }
+
+        .info-table th,
+        .info-table td {
+            border: 1px solid #b8b0a2;
+            padding: 10px 12px;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        .info-table thead th {
+            background-color: #1f364d;
+            color: #ffffff;
+        }
+
+        /* 類別選擇器：設定照片容器、圖片比例與圖說樣式 */
+        .photo-figure {
+            margin: 12px 0;
+        }
+
+        .photo-img {
+            display: block;
+            max-width: 100%;
+            height: auto;
+            border: 1px solid #d8d2c7;
+        }
+
+        .photo-figure figcaption {
+            font-size: 0.9rem;
+            color: #555555;
+            margin-top: 8px;
+        }
+
+        /* 類別選擇器：區分影片與地圖嵌入框的寬高比例與邊框 */
+        .video-frame {
+            display: block;
+            width: 100%;
+            max-width: 560px;
+            aspect-ratio: 16 / 9;
+            height: auto;
+            border: 1px solid #d8d2c7;
+            margin: 12px 0;
+        }
+
+        .map-frame {
+            display: block;
+            width: 100%;
+            max-width: 600px;
+            height: 360px;
+            border: 1px solid #d8d2c7;
+            margin: 12px 0;
+        }
+
+        /* ID 選擇器：設定走讀補充提醒 aside 的專屬底色與邊框 */
+        #tips {
+            background-color: #eef4ef;
+            border: 1px solid #b7cfbe;
+            border-left: 5px solid #2b6cb0;
+            border-radius: 6px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        /* 窄螢幕自適應調整 */
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 1.6rem;
+            }
+
+            .nav-box,
+            .content-section,
+            #tips {
+                padding: 16px;
+            }
+
+            .map-frame {
+                height: 280px;
+            }
+        }
+    </style>
+</head>
+<body id="top">
+    <!-- header：頁首區塊，呈現本篇報導主標題、副標題、作者與整理日期 -->
+    <header>
+        <h1>臺中國家歌劇院：曲牆下的美聲涵洞建築</h1>
+        <p>從無柱曲牆空間到頂樓空中花園，認識臺中七期的表演藝術地標</p>
+        <!-- 方法一（行內樣式第 1 處）：微調頁首作者與日期文字的字級與顏色 -->
+        <p><small style="color: #555555; font-size: 0.9rem;">作者：李陳昱儫（D1485067）｜更新日期：2026 年 12 月</small></p>
+    </header>
+
+    <!-- nav：報導目錄，使用頁內錨點連結跳轉至各章節與補充提醒 -->
+    <nav class="nav-box page-container" aria-label="報導目錄">
+        <h2>報導目錄</h2>
+        <ul class="toc-list">
+            <li><a href="#intro">場館簡介</a></li>
+            <li><a href="#features">建築特色與走訪順序</a></li>
+            <li><a href="#comparison">空間區域比較表</a></li>
+            <li><a href="#gallery">歌劇院實景照片</a></li>
+            <li><a href="#media">影音導覽</a></li>
+            <li><a href="#map">位置與交通資訊</a></li>
+            <li><a href="#sources">資料來源</a></li>
+            <li><a href="#tips">走讀補充提醒</a></li>
+        </ul>
+    </nav>
+
+    <!-- main：整頁主要內容區塊，全頁僅有一個 main -->
+    <main class="page-container">
+        <!-- article：可獨立閱讀的臺中國家歌劇院專題報導 -->
+        <article>
+            <!-- section：場館簡介章節 -->
+            <section id="intro" class="content-section">
+                <h2>場館簡介</h2>
+                <!-- 方法一（行內樣式第 2 處）：突顯本段閱讀焦點關鍵詞的背景色與內距 -->
+                <p>臺中國家歌劇院位於臺中市西屯區七期重劃區，由日本建築師<strong>伊東豊雄</strong>設計，於 2016 年正式啟用。全館以<mark style="background-color: #fff0b3; padding: 1px 4px;">美聲涵洞</mark>為設計概念，打破傳統方正牆面與樑柱的限制，讓光線、空氣與聲音在室內自然流動。</p>
+                <p>建築外型與內部空間採用連續的曲牆構造，營造出宛如洞窟般流動且具包覆感的視覺體驗。無論是走進大廳感受空間尺度，或是在公共區域停留休息，都能體會建築與表演藝術結合的氛圍。</p>
+                <p>除了正式售票的歌劇、音樂劇、舞蹈與戲劇演出外，歌劇院一樓與高樓層也規劃了展覽空間、餐飲與文創商店，讓一般民眾在日常散步時也能親近藝文場域。</p>
+            </section>
+
+            <!-- section：建築特色與走訪順序章節 -->
+            <section id="features" class="content-section">
+                <h2>建築特色與走訪順序</h2>
+                <!-- ul：無序清單，整理歌劇院三項核心特色 -->
+                <h3>三項建築與空間特色</h3>
+                <ul>
+                    <li>曲牆結構：以連續曲面牆體支撐空間，呈現流暢且具張力的室內線條。</li>
+                    <li>自然光影與水景：大廳結合天井採光與水池造景，隨時間呈現不同光影變化。</li>
+                    <li>多元公共空間：公共區域開放參觀，串聯藝文展演、閱讀與休憩動線。</li>
+                </ul>
+
+                <!-- ol：有序清單，列出建議的實地走訪先後順序 -->
+                <h3>建議走訪順序</h3>
+                <ol>
+                    <li>先在戶外廣場與曲牆外觀駐足，觀察整體建築量體與光影變化。</li>
+                    <li>走入一樓大廳與公共空間，感受曲牆延伸出的室內動線與挑高尺度。</li>
+                    <li>搭乘電梯或沿樓梯前往高樓層與空中花園，俯瞰周邊街區景觀。</li>
+                    <li>最後於文創空間或周邊休憩區整理參觀心得，並留意各展演廳開放規範。</li>
+                </ol>
+            </section>
+
+            <!-- section：空間區域比較表章節 -->
+            <section id="comparison" class="content-section">
+                <h2>空間區域比較表</h2>
+                <!-- table：以 CSS 框線取代舊式 border 屬性，比較歌劇院三處代表性空間 -->
+                <table class="info-table">
+                    <caption>臺中國家歌劇院三處代表性空間比較</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">空間名稱</th>
+                            <th scope="col">空間定位</th>
+                            <th scope="col">參觀與觀察重點</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row">大劇院</th>
+                            <td>大型表演藝術場地</td>
+                            <td>留意舞台規模、座席配置與演出場次規定</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">中劇院</th>
+                            <td>中型劇場空間</td>
+                            <td>觀察較貼近舞台的觀演距離與節目類型</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">空中花園</th>
+                            <td>高樓層戶外景觀空間</td>
+                            <td>注意開放時段、天氣狀況與戶外地面高低差</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- section：歌劇院實景照片章節 -->
+            <section id="gallery" class="content-section">
+                <h2>歌劇院實景照片</h2>
+                <!-- figure：包裝照片與圖說，說明歌劇院外觀與圖片來源 -->
+                <figure class="photo-figure">
+                    <!-- img：顯示歌劇院外觀照片，並提供具體 alt 替代文字與尺寸屬性 -->
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/e/e8/National_Taichung_Theater_2019.jpg" alt="臺中國家歌劇院白色曲牆外觀與前方廣場景觀" width="480" height="320" class="photo-img">
+                    <!-- figcaption：照片圖說與來源連結 -->
+                    <figcaption>臺中國家歌劇院外觀實景。圖片來源：<a href="https://commons.wikimedia.org/wiki/File:National_Taichung_Theater_2019.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a></figcaption>
+                </figure>
+            </section>
+
+            <!-- section：影音導覽章節 -->
+            <section id="media" class="content-section">
+                <h2>影音導覽</h2>
+                <p>可透過下方影片認識臺中國家歌劇院的空間與建築特色；若無法直接播放，可使用外部連結前往 YouTube 觀看。</p>
+                <!-- iframe：嵌入 YouTube 介紹影片，設定寬高與全螢幕允許屬性 -->
+                <iframe src="https://www.youtube.com/embed/7tN2hQ8s6I8" width="480" height="270" title="臺中國家歌劇院建築與空間介紹影片" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin" class="video-frame"></iframe>
+                <!-- 具描述性的外部影片連結，供無法嵌入播放時開啟 -->
+                <p><a href="https://www.youtube.com/watch?v=7tN2hQ8s6I8" target="_blank" rel="noopener noreferrer">前往 YouTube 觀看臺中國家歌劇院介紹影片</a></p>
+            </section>
+
+            <!-- section：位置與交通資訊章節 -->
+            <section id="map" class="content-section">
+                <h2>位置與交通資訊</h2>
+                <p>場館地址：臺中市西屯區惠來路二段 101 號</p>
+                <!-- iframe：嵌入 Google 地圖標示臺中國家歌劇院位置，並以 &amp; 轉義查詢參數 -->
+                <iframe src="https://maps.google.com/maps?q=24.1627,120.6403&amp;z=16&amp;output=embed" width="480" height="360" title="臺中國家歌劇院位置 Google 地圖" loading="lazy" referrerpolicy="no-referrer-when-downgrade" class="map-frame"></iframe>
+                <!-- 一般地圖連結，方便使用者另開地圖查看路線 -->
+                <p><a href="https://www.google.com/maps/search/?api=1&amp;query=24.1627,120.6403" target="_blank" rel="noopener noreferrer">在 Google 地圖開啟臺中國家歌劇院位置</a></p>
+            </section>
+
+            <!-- section：資料來源章節 -->
+            <section id="sources" class="content-section">
+                <h2>資料來源</h2>
+                <ul>
+                    <li><a href="https://www.npac-ntt.org/" target="_blank" rel="noopener noreferrer">臺中國家歌劇院官方網站</a></li>
+                    <li><a href="https://travel.taichung.gov.tw/" target="_blank" rel="noopener noreferrer">臺中觀光旅遊網</a></li>
+                </ul>
+            </section>
+        </article>
+
+        <!-- aside：與報導相關的走讀補充提醒，不影響主要報導閱讀 -->
+        <aside id="tips">
+            <h2>走讀補充提醒</h2>
+            <details>
+                <summary>參觀與攝影禮儀提醒（點擊展開或收合）</summary>
+                <!-- 方法一（行內樣式第 3 處）：為這段補充提醒加上上方外距與深色文字 -->
+                <p style="margin-top: 10px; color: #1b3624;">劇場演出廳內通常禁止攝影與錄影，公共區域拍照也請避免影響其他參觀者與展演活動；實際開館與售票資訊請依官方公告為準。</p>
+            </details>
+        </aside>
+    </main>
+
+    <!-- footer：頁尾區塊，標示作者、作品資訊與回到頁首連結 -->
+    <footer>
+        <p><small>HW06 臺中景點報導｜作者：李陳昱儫（D1485067）｜更新日期：2026 年 12 月</small></p>
+        <p><a href="#top">回到頁首</a></p>
+    </footer>
+</body>
+</html>
